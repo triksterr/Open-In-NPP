@@ -1,4 +1,4 @@
-# Open in Notepad++ for Visual Studio 2022
+# Open in Notepad++ for Visual Studio 2022 v1.0
 
 A small Visual Studio 2022 extension that adds an **"Open in Notepad++"** command directly to the top-level context menu of files in the Solution Explorer. Right-click any file and open it in Notepad++ with a single click — no need to dig through the "Open With..." submenu.
 
