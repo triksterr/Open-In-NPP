@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+	<!--  This is the file that defines the actual layout and type of the commands.
+        It is divided in different sections (e.g. command definition, command
+        placement, ...), with each defining a specific set of properties.
+        See the comment before each section for more details about how to
+        use it. -->
+
+	<Extern href="stdidcmd.h"/>
+	<Extern href="vsshlids.h"/>
+
+	<Commands package="guidOpenInNPPPackage">
+		<!-- Группа размещена в корневом контекстном меню файла в Обозревателе решений -->
+		<Groups>
+			<Group guid="guidOpenInNPPPackageCmdSet" id="MyMenuGroup" priority="0x0600">
+				<Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_ITEMNODE"/>
+			</Group>
+		</Groups>
+
+		<Buttons>
+			<Button guid="guidOpenInNPPPackageCmdSet" id="OpenInNppCommandId" priority="0x0100" type="Button">
+				<Parent guid="guidOpenInNPPPackageCmdSet" id="MyMenuGroup" />
+				<!-- Ссылка на нашу иконку (guidMyIcon / myIcon) -->
+				<Icon guid="guidMyIcon" id="myIcon" />
+				<Strings>
+					<ButtonText>Открыть в Notepad++</ButtonText>
+				</Strings>
+			</Button>
+		</Buttons>
+
+		<Bitmaps>
+			<!-- Наша иконка для пункта меню.
+			     Файл должен лежать в папке Resources проекта и иметь размер 16x16 PNG. -->
+			<Bitmap guid="guidMyIcon" href="Resources\npp16x16.png" usedList="myIcon" />
+		</Bitmaps>
+	</Commands>
+
+	<Symbols>
+		<!-- This is the package guid. -->
+		<GuidSymbol name="guidOpenInNPPPackage" value="{32707979-a0ea-4a09-8cea-c79af0ec5380}" />
+
+		<!-- This is the guid used to group the menu commands together -->
+		<GuidSymbol name="guidOpenInNPPPackageCmdSet" value="{60fb71e1-a87a-4ddc-9a7a-507ae6d4b32e}">
+			<IDSymbol name="MyMenuGroup" value="0x1020" />
+			<IDSymbol name="OpenInNppCommandId" value="0x0100" />
+		</GuidSymbol>
+
+		<!-- GUID и ID для иконки пункта меню.
+		     GUID может быть любым уникальным, главное — совпадение со ссылками выше. -->
+		<GuidSymbol name="guidMyIcon" value="{B7E4C2A1-5D3F-4A8B-9C6D-1F2E3A4B5C6D}">
+			<IDSymbol name="myIcon" value="1" />
+		</GuidSymbol>
+	</Symbols>
+</CommandTable>

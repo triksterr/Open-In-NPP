@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.38010.16 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenInNPP", "OpenInNPP.csproj", "{1CCDDC83-1767-40EB-84AA-1C89FE72A43D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|arm64 = Debug|arm64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|arm64 = Release|arm64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1CCDDC83-1767-40EB-84AA-1C89FE72A43D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1CCDDC83-1767-40EB-84AA-1C89FE72A43D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1CCDDC83-1767-40EB-84AA-1C89FE72A43D}.Debug|arm64.ActiveCfg = Debug|arm64
+		{1CCDDC83-1767-40EB-84AA-1C89FE72A43D}.Debug|arm64.Build.0 = Debug|arm64
+		{1CCDDC83-1767-40EB-84AA-1C89FE72A43D}.Debug|x86.ActiveCfg = Debug|x86
+		{1CCDDC83-1767-40EB-84AA-1C89FE72A43D}.Debug|x86.Build.0 = Debug|x86
+		{1CCDDC83-1767-40EB-84AA-1C89FE72A43D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1CCDDC83-1767-40EB-84AA-1C89FE72A43D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1CCDDC83-1767-40EB-84AA-1C89FE72A43D}.Release|arm64.ActiveCfg = Release|arm64
+		{1CCDDC83-1767-40EB-84AA-1C89FE72A43D}.Release|arm64.Build.0 = Release|arm64
+		{1CCDDC83-1767-40EB-84AA-1C89FE72A43D}.Release|x86.ActiveCfg = Release|x86
+		{1CCDDC83-1767-40EB-84AA-1C89FE72A43D}.Release|x86.Build.0 = Release|x86
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F0031CD5-6D8F-438D-AEDF-3331F3D7B0D7}
+	EndGlobalSection
+EndGlobal
