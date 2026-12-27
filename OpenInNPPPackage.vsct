@@ -11,10 +11,15 @@
 	<Extern href="vsshlids.h"/>
 
 	<Commands package="guidOpenInNPPPackage">
-		<!-- Группа размещена в корневом контекстном меню файла в Обозревателе решений -->
+		<!-- Группы размещены в корневых контекстных меню файлов:
+		     MyMenuGroup — обычный Solution Explorer (проект через .sln);
+		     MyWorkspaceMenuGroup — Open Folder / CMake (Folder View). -->
 		<Groups>
 			<Group guid="guidOpenInNPPPackageCmdSet" id="MyMenuGroup" priority="0x0600">
 				<Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_ITEMNODE"/>
+			</Group>
+			<Group guid="guidOpenInNPPPackageCmdSet" id="MyWorkspaceMenuGroup" priority="0x0160">
+				<Parent guid="guidWorkspaceExplorer" id="idmWSE_ContextMenu"/>
 			</Group>
 		</Groups>
 
@@ -23,6 +28,7 @@
 				<Parent guid="guidOpenInNPPPackageCmdSet" id="MyMenuGroup" />
 				<!-- Ссылка на нашу иконку (guidMyIcon / myIcon) -->
 				<Icon guid="guidMyIcon" id="myIcon" />
+				<CommandFlag>DynamicVisibility</CommandFlag>
 				<Strings>
 					<ButtonText>Открыть в Notepad++</ButtonText>
 				</Strings>
@@ -36,6 +42,13 @@
 		</Bitmaps>
 	</Commands>
 
+	<CommandPlacements>
+		<!-- Дополнительное размещение той же команды в контекстном меню элементов Folder View -->
+		<CommandPlacement guid="guidOpenInNPPPackageCmdSet" id="OpenInNppCommandId" priority="0x0100">
+			<Parent guid="guidOpenInNPPPackageCmdSet" id="MyWorkspaceMenuGroup" />
+		</CommandPlacement>
+	</CommandPlacements>
+
 	<Symbols>
 		<!-- This is the package guid. -->
 		<GuidSymbol name="guidOpenInNPPPackage" value="{32707979-a0ea-4a09-8cea-c79af0ec5380}" />
@@ -43,7 +56,14 @@
 		<!-- This is the guid used to group the menu commands together -->
 		<GuidSymbol name="guidOpenInNPPPackageCmdSet" value="{60fb71e1-a87a-4ddc-9a7a-507ae6d4b32e}">
 			<IDSymbol name="MyMenuGroup" value="0x1020" />
+			<IDSymbol name="MyWorkspaceMenuGroup" value="0x1021" />
 			<IDSymbol name="OpenInNppCommandId" value="0x0100" />
+		</GuidSymbol>
+
+		<!-- Набор команд Workspace Explorer (Open Folder / CMake Folder View).
+		     Значение idmWSE_ContextMenu = 0x0002 — контекстное меню элемента файла/папки. -->
+		<GuidSymbol name="guidWorkspaceExplorer" value="{cfb400f1-5c60-4f3c-856e-180d28def0b7}">
+			<IDSymbol name="idmWSE_ContextMenu" value="0x0002" />
 		</GuidSymbol>
 
 		<!-- GUID и ID для иконки пункта меню.

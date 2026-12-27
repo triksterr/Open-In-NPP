@@ -1,14 +1,15 @@
-# Open in Notepad++ for Visual Studio 2022 v1.0
+# Open in Notepad++ 2022 for Visual Studio 2022 v1.0.1
 
-A small Visual Studio 2022 extension that adds an **"Open in Notepad++"** command directly to the top-level context menu of files in the Solution Explorer. Right-click any file and open it in Notepad++ with a single click — no need to dig through the "Open With..." submenu.
+A small Visual Studio 2022 extension that adds an **"Open in Notepad++"** command directly to the top-level context menu of files in the Solution Explorer and in the Open Folder / CMake Folder View. Right-click any file and open it in Notepad++ with a single click — no need to dig through the "Open With..." submenu.
 
 ## Features
 
 - **Top-level context menu entry** — the command appears in the root context menu of a file, not inside a nested submenu.
+- **Works in Solution Explorer and Folder View** — supports both classic `.sln` projects and projects opened as a folder (CMake / Open Folder).
 - **Single-click workflow** — no submenus, no additional dialogs.
 - **Multi-selection support** — select several files at once and open all of them in Notepad++.
 - **Smart executable lookup** — automatically finds `notepad++.exe` in the standard installation paths (`Program Files`, `Program Files (x86)`) or in the system `PATH`.
-- **Safe menu state** — the command is enabled only when at least one real file is selected in the Solution Explorer.
+- **Safe menu state** — the command is shown and enabled only when at least one real file is selected; folders are ignored.
 
 ## Requirements
 
@@ -36,7 +37,7 @@ Open `OpenInNPP.sln` in Visual Studio 2022, switch the configuration to **Releas
 
 ## Usage
 
-1. Open any solution in Visual Studio 2022.
+1. Open any solution or folder (including CMake projects via **File → Open → Folder**) in Visual Studio 2022.
 2. In the **Solution Explorer**, right-click a file (e.g. a `.cs`, `.json`, `.config` file).
 3. Click **Открыть в Notepad++** in the top-level context menu.
 4. The selected file opens in Notepad++.
@@ -78,13 +79,13 @@ OpenInNPP/
 
 ## How it works
 
-The extension registers a `VSCT` command with the parent group `IDM_VS_CTXT_ITEMNODE`, which places the entry directly in the top-level context menu of a file in the Solution Explorer. When the command is invoked, the current selection in the Solution Explorer is retrieved via the `DTE2` automation model, and `notepad++.exe` is launched for each selected file.
+The extension registers a `VSCT` command with two placements: `IDM_VS_CTXT_ITEMNODE` for the classic Solution Explorer and the Workspace Explorer context menu (`{cfb400f1-5c60-4f3c-856e-180d28def0b7}`, id `0x0002`) for Open Folder / CMake Folder View. Selected file paths are obtained via `IVsMonitorSelection` / `IVsHierarchy.GetCanonicalName` (including multi-selection via `IVsMultiItemSelect`) with a fallback to the `DTE2` automation model (`ProjectItem.FileNames`). The command is hidden unless at least one existing file is selected. For each selected file, `notepad++.exe` is launched.
 
 ## Troubleshooting
 
 | Problem | Solution |
 |---|---|
-| The menu item does not appear | Make sure the extension is installed and Visual Studio was restarted. Also check that you right-click a **file**, not a project or a solution. |
+| The menu item does not appear | Make sure the extension **Open in Notepad++ 2022** is installed and enabled in **Manage Extensions**, and Visual Studio was restarted. Also check that you right-click a **file**, not a folder, project or solution. |
 | `notepad++.exe` is not found | Install Notepad++ to the standard location (`C:\Program Files\Notepad++`) or add its folder to the system `PATH`. |
 | The icon is missing | The icon used in the menu must be **16×16 PNG**. Larger icons may not render correctly. |
 

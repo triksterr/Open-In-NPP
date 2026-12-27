@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
 	<Metadata>
-		<Identity Id="OpenInNPP.6aeb7db0-68b1-4cc7-b353-bacae0093655" Version="1.0" Language="en-US" Publisher="Alex Woolf" />
-		<DisplayName>Open in Notepad++</DisplayName>
-		<Description xml:space="preserve">Adds an "Open in Notepad++" command directly to the top-level context menu of files in the Visual Studio 2022 Solution Explorer. Right-click any file and open it in Notepad++ with a single click — no need to navigate through "Open With..." submenus. Supports multiple selected files at once and automatically locates notepad++.exe in standard installation paths or the system PATH.</Description>
+		<Identity Id="OpenInNPP.6aeb7db0-68b1-4cc7-b353-bacae0093655" Version="1.0.1" Language="en-US" Publisher="Alex Woolf" />
+		<DisplayName>Open in Notepad++ 2022</DisplayName>
+		<Description xml:space="preserve">Adds an "Open in Notepad++" command directly to the top-level context menu of files in the Visual Studio 2022 Solution Explorer and Open Folder (CMake) view. Right-click any file and open it in Notepad++ with a single click — no need to navigate through "Open With..." submenus. Supports multiple selected files at once and automatically locates notepad++.exe in standard installation paths or the system PATH.</Description>
 		<Icon>Resources\notepadpp.png</Icon>
 	</Metadata>
 	<Installation>
