@@ -15,7 +15,8 @@
 		     MyMenuGroup — обычный Solution Explorer (проект через .sln);
 		     MyWorkspaceMenuGroup — Open Folder / CMake (Folder View). -->
 		<Groups>
-			<Group guid="guidOpenInNPPPackageCmdSet" id="MyMenuGroup" priority="0x0600">
+			<!-- priority 0x0110: сразу после встроенной группы Open / Open With... (0x0100) -->
+			<Group guid="guidOpenInNPPPackageCmdSet" id="MyMenuGroup" priority="0x0110">
 				<Parent guid="guidSHLMainMenu" id="IDM_VS_CTXT_ITEMNODE"/>
 			</Group>
 			<Group guid="guidOpenInNPPPackageCmdSet" id="MyWorkspaceMenuGroup" priority="0x0160">
