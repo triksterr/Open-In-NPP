@@ -1,0 +1,77 @@
+name: Release VSIX
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check version matches tag
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          [xml]$manifest = Get-Content -Path 'source.extension.vsixmanifest' -Raw
+          $manifestVersion = $manifest.PackageManifest.Metadata.Identity.Version
+          $tagVersion = ($env:TAG -replace '^v', '')
+          Write-Host "Tag version: $tagVersion"
+          Write-Host "Manifest version: $manifestVersion"
+
+          if ($manifestVersion -ne $tagVersion) {
+            Write-Error "Version mismatch: tag '$env:TAG' requires Version '$tagVersion' in source.extension.vsixmanifest (found '$manifestVersion')."
+            exit 1
+          }
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v3
+        with:
+          msbuild-architecture: x64
+
+      - name: Restore packages
+        shell: pwsh
+        run: msbuild OpenInNPP.sln /t:Restore /p:Configuration=Release /p:Platform="Any CPU" /v:m /nologo
+
+      - name: Build Release VSIX
+        shell: pwsh
+        run: msbuild OpenInNPP.sln /t:Rebuild /p:Configuration=Release /p:Platform="Any CPU" /v:m /nologo
+
+      - name: Check VSIX output
+        shell: pwsh
+        run: |
+          $vsix = 'bin/Release/OpenInNPP.vsix'
+          if (-not (Test-Path $vsix)) {
+            Write-Error "Expected VSIX was not produced: $vsix"
+            exit 1
+          }
+          Get-Item $vsix | Select-Object Name, Length, LastWriteTime | Format-List
+
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: OpenInNPP-vsix
+          path: bin/Release/OpenInNPP.vsix
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          files: bin/Release/OpenInNPP.vsix
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+          overwrite_files: true

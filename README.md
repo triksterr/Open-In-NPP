@@ -63,6 +63,16 @@ cd OpenInNPP
 3. Press **F5** to debug the extension in the **Experimental Instance** of Visual Studio.
 4. To install into your main Visual Studio, double-click the `.vsix` from `bin\Release\`.
 
+### Automated release (GitHub Actions)
+
+The workflow `.github/workflows/release.yml` runs when a tag matching `v*` is pushed:
+
+1. Update `Version` in `source.extension.vsixmanifest` and `AssemblyVersion`/`AssemblyFileVersion` in `Properties/AssemblyInfo.cs`.
+2. Commit and push the changes.
+3. Create and push a tag, for example `git tag v1.0.3` and `git push origin v1.0.3`.
+
+The workflow verifies that the tag matches the manifest version, builds the **Release** `OpenInNPP.vsix`, uploads it as a workflow artifact, and creates/updates the GitHub Release with `OpenInNPP.vsix` attached.
+
 ### Project structure
 
 ```text
